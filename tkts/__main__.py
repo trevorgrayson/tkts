@@ -87,7 +87,7 @@ def _parse_args() -> ArgumentParser:
         "verb",
         nargs="?",
         default="todo",
-        help="Action to perform: list/todo (default), new, edit, update, done, show, tail, plan, exec, tui, trello, or mcp.",
+        help="Action to perform: list/todo (default), new, edit, update, done, show, tail, plan, exec, prompt, tui, trello, or mcp.",
     )
     parser.add_argument(
         "subject",
@@ -343,6 +343,59 @@ def _execute_tasks(tasks: List[str]) -> None:
             print("Task still in progress. Continue when ready.")
 
 
+def _prompt_dir() -> Path:
+    return Path(__file__).resolve().parent / "prompts"
+
+
+def _available_prompt_versions() -> List[int]:
+    prompt_dir = _prompt_dir()
+    if not prompt_dir.exists():
+        return []
+    versions: List[int] = []
+    for path in prompt_dir.glob("AGENTS.v*.md"):
+        match = re.match(r"AGENTS\.v(\d+)\.md$", path.name)
+        if not match:
+            continue
+        versions.append(int(match.group(1)))
+    return sorted(versions)
+
+
+def _latest_prompt_version() -> Optional[int]:
+    versions = _available_prompt_versions()
+    if not versions:
+        return None
+    return max(versions)
+
+
+def _handle_prompt(version: Optional[str]) -> int:
+    latest = _latest_prompt_version()
+    if not version:
+        if latest is None:
+            raise SystemExit("Prompt version required, but no prompts were found.")
+        raise SystemExit(
+            f"Prompt version required. Latest is v{latest}. "
+            f"Use: tkts prompt {latest}"
+        )
+    cleaned = version.strip().lower()
+    if cleaned.startswith("v"):
+        cleaned = cleaned[1:]
+    if not cleaned.isdigit():
+        raise SystemExit("Prompt version must be a number.")
+    version_num = int(cleaned)
+    prompt_path = _prompt_dir() / f"AGENTS.v{version_num}.md"
+    if not prompt_path.exists():
+        if latest is None:
+            raise SystemExit(
+                f"Prompt version v{version_num} not found and no prompts were found."
+            )
+        raise SystemExit(
+            f"Prompt version v{version_num} not found. "
+            f"Latest is v{latest}."
+        )
+    print(prompt_path.read_text(encoding="utf-8"), end="")
+    return 0
+
+
 def _handle_plan(filename: str, exec_plan: bool) -> int:
     path = Path(filename).expanduser()
     if not path.exists():
@@ -401,6 +454,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         parser.error(f"unrecognized arguments: {' '.join(unknown)}")
     if args.verb == "trello":
         return _handle_trello(trello_args)
+    if args.verb == "prompt":
+        if not args.subject:
+            return _handle_prompt(None)
+        if len(args.subject) != 1:
+            raise SystemExit("Prompt version must be a single value.")
+        return _handle_prompt(args.subject[0])
     try:
         backend = get_backend_from_env()
     except (ValueError, TrelloError) as exc:

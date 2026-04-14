@@ -4,10 +4,10 @@ build-backend = "uv_build"
 
 [project]
 name = "tkts"
-version = "0.1.1"
+version = "0.1.2"
 description = "MCP-friendly ticket tracking system with pluggable backends."
-authors = [{ name = "trevor grayson", email = "trevor@trevorgrayson.com" }]
-# urls = { Homepage = "https://trevorgrayson.com" }
+authors = [{ name = "trevor grayson", email = "trevor@ipsumllc.com" }]
+urls = { Homepage = "https://github.com/trevorgrayson/tkts" }
 readme = "tkts/README.md"
 #license = { file = "LICENSE" }
 #license-files = ["LICENSE"]
