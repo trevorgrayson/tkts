@@ -207,4 +207,9 @@ marimo/_lsp/
 __marimo__/
 __pycache__
 *.pyc
+<<<<<<< HEAD
 
+=======
+.venv
+.tkts
+>>>>>>> 745b5cd (.gitignore)
