@@ -8,7 +8,7 @@ version = "0.1.2"
 description = "MCP-friendly ticket tracking system with pluggable backends."
 authors = [{ name = "trevor grayson", email = "trevor@ipsumllc.com" }]
 urls = { Homepage = "https://github.com/trevorgrayson/tkts" }
-readme = "tkts/README.md"
+readme = "README.md"
 #license = { file = "LICENSE" }
 #license-files = ["LICENSE"]
 requires-python = ">=3.10"
@@ -31,3 +31,9 @@ tkts = "tkts.__main__:main"
 [tool.uv.build-backend]
 module-name = "tkts"
 module-root = ""
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://pypi.org/legacy/"
+explicit = true
