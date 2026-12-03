@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "tkts"
-version = "0.1.2"
+version = "0.1.3"
 description = "MCP-friendly ticket tracking system with pluggable backends."
 authors = [{ name = "trevor grayson", email = "trevor@ipsumllc.com" }]
 urls = { Homepage = "https://github.com/trevorgrayson/tkts" }
@@ -22,7 +22,7 @@ classifiers = [
 
 [project.optional-dependencies]
 mcp = [
-  "mcp>=0.1.0"
+  "mcp==1.30.0"
 ]
 
 [project.scripts]
